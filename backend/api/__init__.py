@@ -9,6 +9,7 @@ def create_app(test_config=None):
 
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev"),
+        DATABASE=os.path.join(app.instance_path, "patients.sqlite"),
     )
     # Load FLASK_* variables from the environment (e.g. FLASK_SECRET_KEY).
     app.config.from_prefixed_env()
@@ -16,9 +17,11 @@ def create_app(test_config=None):
     if test_config is not None:
         app.config.update(test_config)
 
-    from . import routes
+    from . import db, patients, routes
 
+    db.init_app(app)
     app.register_blueprint(routes.bp)
+    app.register_blueprint(patients.bp)
 
     @app.errorhandler(404)
     def not_found(error):
