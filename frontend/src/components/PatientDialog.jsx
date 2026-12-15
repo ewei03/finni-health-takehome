@@ -139,7 +139,7 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
           {!isNew && (
             <button
               type="button"
-              className={confirmingDelete ? 'danger' : 'ghost-danger'}
+              className="danger"
               onClick={handleDelete}
               disabled={busy}
             >

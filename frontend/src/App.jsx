@@ -100,7 +100,6 @@ export default function App() {
       <header className="app-header">
         <div>
           <h1>Patients</h1>
-          <p className="muted">Track patients from first inquiry through active care.</p>
         </div>
         <button type="button" className="primary" onClick={() => setEditing({})}>
           Add patient
@@ -119,7 +118,7 @@ export default function App() {
             <input
               type="search"
               className="search"
-              placeholder="Search by name or address"
+              placeholder="Search by name or address..."
               aria-label="Search patients"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

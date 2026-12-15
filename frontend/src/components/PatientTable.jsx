@@ -22,7 +22,7 @@ export default function PatientTable({ patients, onEdit }) {
               <td className="name">{fullName(p)}</td>
               <td>
                 {formatDate(p.dob)}
-                <span className="muted"> · {ageFrom(p.dob)} yrs</span>
+                <span className="muted"> ({ageFrom(p.dob)} yrs)</span>
               </td>
               <td>
                 <span className={`badge badge-${p.status}`}>
