@@ -1,5 +1,5 @@
 import { STATUS_LABELS } from '../api.js'
-import { ageFrom, formatDate, fullName } from '../format.js'
+import { ageFrom, formatAddress, formatDate, fullName } from '../format.js'
 
 const header = (
   <thead>
@@ -93,8 +93,8 @@ export default function PatientTable({ patients, onEdit }) {
                 </span>
               </td>
               <td className="address">
-                <span className="truncate" title={p.address}>
-                  {p.address}
+                <span className="truncate" title={formatAddress(p)}>
+                  {formatAddress(p)}
                 </span>
               </td>
               <td className="actions">{pencil}</td>

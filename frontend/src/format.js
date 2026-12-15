@@ -22,6 +22,12 @@ export function ageFrom(iso, today = new Date()) {
   return beforeBirthday ? age - 1 : age
 }
 
+export function formatAddress(p) {
+  return [p.address_line1, p.address_line2, p.city, `${p.state} ${p.zip}`]
+    .filter(Boolean)
+    .join(', ')
+}
+
 export function fullName(p) {
   return [p.first_name, p.middle_name, p.last_name].filter(Boolean).join(' ')
 }

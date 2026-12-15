@@ -15,7 +15,11 @@ export const EMPTY_PATIENT = {
   last_name: '',
   dob: '',
   status: 'inquiry',
-  address: '',
+  address_line1: '',
+  address_line2: '',
+  city: '',
+  state: '',
+  zip: '',
 }
 
 export class ApiError extends Error {

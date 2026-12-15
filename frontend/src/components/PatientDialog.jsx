@@ -8,6 +8,7 @@ import {
   deletePatient,
   updatePatient,
 } from '../api.js'
+import { US_STATES } from '../usStates.js'
 
 const today = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 
@@ -126,7 +127,40 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
               ))}
             </select>
           ))}
-          {field('address', 'Address', (p) => <input {...p} required />)}
+
+          <h3 className="form-section">Address</h3>
+          {field('address_line1', 'Street address', (p) => (
+            <input {...p} autoComplete="address-line1" required />
+          ))}
+          {field('address_line2', 'Apt, suite, unit (optional)', (p) => (
+            <input {...p} autoComplete="address-line2" />
+          ))}
+          {field('city', 'City', (p) => (
+            <input {...p} autoComplete="address-level2" required />
+          ))}
+          {field('state', 'State', (p) => (
+            <select {...p} autoComplete="address-level1" required>
+              <option value="" disabled>
+                Select…
+              </option>
+              {US_STATES.map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          ))}
+          {field('zip', 'ZIP code', (p) => (
+            <input
+              {...p}
+              autoComplete="postal-code"
+              inputMode="numeric"
+              pattern="[0-9]{5}(-[0-9]{4})?"
+              title="5-digit ZIP or ZIP+4, e.g. 78704 or 78704-1234"
+              maxLength={10}
+              required
+            />
+          ))}
         </div>
 
         {formError && (

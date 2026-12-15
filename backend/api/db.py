@@ -14,7 +14,11 @@ CREATE TABLE IF NOT EXISTS patients (
     dob         TEXT NOT NULL,
     status      TEXT NOT NULL
                 CHECK (status IN ('inquiry', 'onboarding', 'active', 'churned')),
-    address     TEXT NOT NULL
+    address_line1 TEXT NOT NULL,
+    address_line2 TEXT NOT NULL DEFAULT '',
+    city        TEXT NOT NULL,
+    state       TEXT NOT NULL,
+    zip         TEXT NOT NULL
 );
 """
 

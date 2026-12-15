@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listPatients } from './api.js'
-import { fullName } from './format.js'
+import { formatAddress, fullName } from './format.js'
 import Pagination from './components/Pagination.jsx'
 import PatientDialog from './components/PatientDialog.jsx'
 import PatientTable, { PatientTableSkeleton } from './components/PatientTable.jsx'
@@ -49,7 +49,7 @@ export default function App() {
         (p) =>
           !q ||
           fullName(p).toLowerCase().includes(q) ||
-          p.address.toLowerCase().includes(q),
+          formatAddress(p).toLowerCase().includes(q),
       )
       .sort(newestFirst)
   }, [patients, statusFilter, query])

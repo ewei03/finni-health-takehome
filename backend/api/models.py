@@ -1,11 +1,32 @@
 """Patient model and request validation."""
 
+import re
 from dataclasses import asdict, dataclass
 from datetime import date
 
 STATUSES = ("inquiry", "onboarding", "active", "churned")
-FIELDS = ("first_name", "middle_name", "last_name", "dob", "status", "address")
-REQUIRED = ("first_name", "last_name", "dob", "status", "address") # middle name optional
+FIELDS = (
+    "first_name",
+    "middle_name",
+    "last_name",
+    "dob",
+    "status",
+    "address_line1",
+    "address_line2",
+    "city",
+    "state",
+    "zip",
+)
+OPTIONAL = ("middle_name", "address_line2")
+REQUIRED = tuple(f for f in FIELDS if f not in OPTIONAL)
+
+# US addresses only (use frozenset for immutability)
+US_STATES = frozenset(
+    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN "
+    "MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA "
+    "WV WI WY".split()
+)
+ZIP_RE = re.compile(r"[0-9]{5}(-[0-9]{4})?")
 
 
 @dataclass
@@ -16,7 +37,11 @@ class Patient:
     last_name: str
     dob: str  # YYYY-MM-DD
     status: str
-    address: str
+    address_line1: str
+    address_line2: str
+    city: str
+    state: str  # two-letter USPS code
+    zip: str  # 12345 or 12345-6789
 
     @classmethod
     def from_row(cls, row):
@@ -67,6 +92,14 @@ def validate(payload, partial=False):
     if "status" in data and data["status"] not in STATUSES:
         errors["status"] = "must be one of: " + ", ".join(STATUSES)
 
+    if "state" in data:
+        data["state"] = data["state"].upper()
+        if data["state"] not in US_STATES:
+            errors["state"] = "must be a two-letter US state code"
+
+    if "zip" in data and not ZIP_RE.fullmatch(data["zip"]):
+        errors["zip"] = "must be a 5-digit ZIP or ZIP+4 (12345-6789)"
+
     if "dob" in data:
         try:
             if date.fromisoformat(data["dob"]) > date.today():
@@ -78,5 +111,6 @@ def validate(payload, partial=False):
         raise ValidationError(errors)
 
     if not partial:
-        data.setdefault("middle_name", "")
+        for field in OPTIONAL:
+            data.setdefault(field, "")
     return data
