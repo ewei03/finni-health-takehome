@@ -45,6 +45,7 @@ Vite proxies `/api` to the Flask server, so open http://localhost:5173.
 ```bash
 cd backend && pip install -r requirements-dev.txt && pytest     # 36 API tests
 cd frontend && npm test                                          # 34 UI tests
+cd frontend && npx playwright install chromium && npm run test:e2e   # 13 end-to-end tests
 ```
 
 Test suite was designed by me, Claude helped write the cases.
@@ -62,6 +63,13 @@ Test suite was designed by me, Claude helped write the cases.
   - Status tabs and their counts.
 
   Tests find elements by their accessible role and name, so they also check what screen readers get.
+- **End-to-end (Playwright):** a real Chromium browser against the real frontend, Flask API and SQLite. Playwright starts its own servers on ports 5002 and 5174 with a throwaway database in the OS temp folder, so it doesn't touch your dev servers or data. Each test resets the data through the API. Covers:
+  - Adding (and still being there after a reload), editing, and delete with the real confirm box.
+  - The browser blocking incomplete forms and future birth dates.
+  - Pagination, search and status tabs on real data.
+  - Things jsdom can't check: the "…" actually appearing with equal row heights, the hover-only pencil, and the phone layout (cards, no sideways scrolling, a stacked form).
+
+The three layers split the work. pytest checks every API rule quickly. Vitest checks UI logic in detail. Playwright checks that the real pieces work together in a real browser.
 
 ## API
 
@@ -106,7 +114,7 @@ All assumptions and decisions were made by me.
 
 ## Decisions
 
-- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. Relational data for ACID compliance and handling complex relationships. REST API as well. Went with a small stack to meet the requirements. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
+- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. **Playwright** for e2e testing. Relational data for ACID compliance and handling complex relationships. REST API as well. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
 - Structured address instead of one text field - in healthcare, addresses feed claims and eligibility checks, which need street, city, state and ZIP as separate fields. Also easier to validate an address when it is structured.
 - Always newest first (sorted by id basically), no column sorting, because search and the status tabs are strong enough filters.
 - To edit a record, the rows are clickable; a pencil icon appears on hover (on mobile/touch devices it is always shown).
@@ -115,7 +123,7 @@ All assumptions and decisions were made by me.
 
 ## Possible next steps
 
-- More robust test suite with end-to-end tests. I didn't want to spend too long on the test suite for the sake of this assignment, but with more time I would.
+- Broader e2e coverage: more browsers (Firefox, Safari), screenshot comparison to catch visual regressions etc. I didn't wanna spend too long on the test suite so I kept it simple.
 - User authentication and roles e.g. providers should only be able to see their own patients. I chose not to build a login system for simplicity but obviously in real life we'd want providers to be able to log in to the system.
 - some way to make Protected Health Information completely confidential.
 - Address verification and autocomplete, for example Google Places.
