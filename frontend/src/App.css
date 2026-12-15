@@ -65,14 +65,6 @@ button:disabled {
   background: var(--danger-hover);
 }
 
-.link {
-  padding: 4px 8px;
-  color: var(--accent);
-}
-.link:hover {
-  background: var(--accent-soft);
-}
-
 .icon-button {
   padding: 0 8px;
   font-size: 22px;
@@ -214,17 +206,76 @@ select[aria-invalid='true'] {
 }
 
 .patients .name {
+  width: 15em; /* fixed widths so columns don't resize from page to page */
   font-weight: 550;
   white-space: nowrap;
 }
 
 .patients .address {
+  width: 22em;
   color: var(--text-muted);
-  min-width: 220px;
+}
+
+/* Long names and addresses end in "…"; the full text is in a tooltip and is
+   still read in full by screen readers. */
+.patients .truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.patients .name .truncate {
+  max-width: 15em;
+}
+.patients .address .truncate {
+  max-width: 22em;
 }
 
 .patients .actions {
+  width: 1%;
   text-align: right;
+}
+
+/* Clickable rows */
+
+.row-link {
+  cursor: pointer;
+}
+.row-link:focus-within {
+  background: var(--bg);
+}
+.row-button {
+  min-height: 0; /* the row itself is the tap target */
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  font-weight: inherit;
+  text-align: left;
+  white-space: inherit;
+}
+/* Pencil: always shown (muted) on touch screens; on devices that can hover
+   it fades in for the hovered or keyboard-focused row. Opacity, not display,
+   so the column keeps its width and the table doesn't shift. */
+.row-icon {
+  display: block;
+  margin-left: auto;
+  color: var(--text-muted);
+  transition: opacity 0.05s ease, color 0.05s ease;
+}
+@media (hover: hover) {
+  .row-icon {
+    opacity: 0;
+  }
+  .row-link:hover .row-icon,
+  .row-link:focus-within .row-icon {
+    opacity: 1;
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-icon {
+    transition: none;
+  }
 }
 
 .badge {
@@ -484,12 +535,17 @@ select[aria-invalid='true'] {
     border: none;
   }
   .patients .name {
-    white-space: normal;
+    width: auto;
+    min-width: 0;
+  }
+  .patients .truncate {
+    max-width: 100%;
   }
   .patients .actions {
     grid-column: 2;
-    grid-row: 1;
-    align-self: start;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: auto;
   }
   .patients .status {
     margin: 2px 0;
@@ -499,6 +555,7 @@ select[aria-invalid='true'] {
     color: var(--text-muted);
   }
   .patients .address {
+    width: auto;
     min-width: 0;
   }
 

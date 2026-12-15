@@ -38,7 +38,7 @@ export function PatientTableSkeleton({ rows = 6 }) {
                 <span className="skeleton" style={{ width: `${12 + ((i * 5) % 7)}em` }} />
               </td>
               <td className="actions">
-                <span className="skeleton" style={{ width: '2.5em' }} />
+                <span className="skeleton" style={{ width: '1em' }} />
               </td>
             </tr>
           ))}
@@ -48,15 +48,41 @@ export function PatientTableSkeleton({ rows = 6 }) {
   )
 }
 
+const pencil = (
+  <svg className="row-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path
+      d="M11.3 2.7a1.6 1.6 0 0 1 2.3 2.3L5.5 13.1 2.5 13.5l.4-3zM10 4l2 2"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)
+
+// Clicking anywhere on a row opens the patient. The name is a real button so
+// keyboard and screen-reader users get the same action; its click bubbles up
+// to the row's handler.
 export default function PatientTable({ patients, onEdit }) {
+  function openRow(patient) {
+    // Don't open when the user was just selecting text in the row.
+    if (window.getSelection()?.toString()) return
+    onEdit(patient)
+  }
+
   return (
     <div className="table-wrap">
       <table className="patients">
         {header}
         <tbody>
           {patients.map((p) => (
-            <tr key={p.id}>
-              <td className="name">{fullName(p)}</td>
+            <tr key={p.id} className="row-link" onClick={() => openRow(p)}>
+              <td className="name">
+                <button type="button" className="row-button truncate" title={fullName(p)}>
+                  {fullName(p)}
+                </button>
+              </td>
               <td className="dob" data-label="DOB">
                 {formatDate(p.dob)}
                 <span className="muted"> ({ageFrom(p.dob)} yrs)</span>
@@ -66,12 +92,12 @@ export default function PatientTable({ patients, onEdit }) {
                   {STATUS_LABELS[p.status]}
                 </span>
               </td>
-              <td className="address">{p.address}</td>
-              <td className="actions">
-                <button type="button" className="link" onClick={() => onEdit(p)}>
-                  Edit<span className="visually-hidden"> {fullName(p)}</span>
-                </button>
+              <td className="address">
+                <span className="truncate" title={p.address}>
+                  {p.address}
+                </span>
               </td>
+              <td className="actions">{pencil}</td>
             </tr>
           ))}
         </tbody>
