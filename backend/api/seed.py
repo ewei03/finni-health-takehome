@@ -32,7 +32,7 @@ PATIENTS = [
     {"first_name": "Ruby", "middle_name": "", "last_name": "Hargrove", "dob": "2019-06-21", "status": "onboarding", "address_line1": "71 Thistle Ridge Rd", "address_line2": "", "city": "Boise", "state": "ID", "zip": "83702"},
     {"first_name": "Kai", "middle_name": "Alexander", "last_name": "Mahoe", "dob": "2017-11-29", "status": "active", "address_line1": "1440 Palm Grove Pl", "address_line2": "", "city": "Honolulu", "state": "HI", "zip": "96814"},
     {"first_name": "Eliza", "middle_name": "June", "last_name": "Whitfield", "dob": "2015-10-10", "status": "churned", "address_line1": "388 Cobblestone Way", "address_line2": "", "city": "Richmond", "state": "VA", "zip": "23220"},
-    {"first_name": "Samuel", "middle_name": "Ray", "last_name": "Adeyemi", "dob": "2021-01-15", "status": "inquiry", "address_line1": "622 Sunflower Ave", "address_line2": "", "city": "Kansas City", "state": "MO", "zip": "64111"},
+    {"first_name": "Samuel", "middle_name": "Oluwaseun Bartholomew", "last_name": "Adeyemi-Montgomery", "dob": "2021-01-15", "status": "inquiry", "address_line1": "622 Sunflower Ave", "address_line2": "", "city": "Kansas City", "state": "MO", "zip": "64111"},
 ]
 
 
