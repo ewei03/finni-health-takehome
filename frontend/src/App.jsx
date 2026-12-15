@@ -3,7 +3,7 @@ import { listPatients } from './api.js'
 import { fullName } from './format.js'
 import Pagination from './components/Pagination.jsx'
 import PatientDialog from './components/PatientDialog.jsx'
-import PatientTable from './components/PatientTable.jsx'
+import PatientTable, { PatientTableSkeleton } from './components/PatientTable.jsx'
 import StatusSummary from './components/StatusSummary.jsx'
 import './App.css'
 
@@ -92,7 +92,7 @@ export default function App() {
 
   let body
   if (loading) {
-    body = <p className="empty">Loading patients…</p>
+    body = <PatientTableSkeleton />
   } else if (loadError) {
     body = (
       <div className="empty">
@@ -143,6 +143,7 @@ export default function App() {
           patients={patients}
           selected={statusFilter}
           onSelect={changeFilter}
+          loading={loading}
         />
 
         <section className="panel">

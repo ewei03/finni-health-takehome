@@ -261,6 +261,48 @@ select[aria-invalid='true'] {
   margin-top: 12px;
 }
 
+/* Skeleton loading */
+
+.skeleton {
+  display: inline-block;
+  max-width: 100%;
+  height: 0.9em;
+  border-radius: 6px;
+  vertical-align: middle;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton) 25%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-pill {
+  width: 5.5em;
+  height: 1.4em;
+  border-radius: 999px;
+}
+.skeleton-count {
+  width: 1.4em;
+  height: 0.8em;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
 /* Pagination */
 
 .pagination {
