@@ -8,6 +8,7 @@ import {
   deletePatient,
   updatePatient,
 } from '../api.js'
+import { fullName } from '../format.js'
 import { US_STATES } from '../usStates.js'
 
 const today = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -26,7 +27,6 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
   const [fieldErrors, setFieldErrors] = useState({})
   const [formError, setFormError] = useState(null)
   const [busy, setBusy] = useState(false)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -65,10 +65,8 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
   }
 
   function handleDelete() {
-    if (!confirmingDelete) {
-      setConfirmingDelete(true)
-      return
-    }
+    const name = fullName(patient)
+    if (!window.confirm(`Are you sure you want to delete ${name}'s record? You cannot undo this.`)) return
     run(async () => {
       await deletePatient(patient.id)
       onDeleted(patient.id)
@@ -182,7 +180,7 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
               onClick={handleDelete}
               disabled={busy}
             >
-              {confirmingDelete ? 'Confirm delete' : 'Delete'}
+              Delete
             </button>
           )}
           <span className="spacer" />

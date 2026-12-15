@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 import { installFakeApi, makePatient } from './test/fakeApi.js'
 
@@ -300,20 +300,32 @@ describe('editing a patient', () => {
 })
 
 describe('deleting a patient', () => {
-  it('asks for confirmation, then removes the patient', async () => {
+  it('asks "are you sure" by name, then removes the patient', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     const { user, api } = await renderApp([makePatient(1), makePatient(2)])
     await user.click(screen.getByRole('button', { name: 'First1 Last1' }))
-
     await user.click(within(dialog()).getByRole('button', { name: 'Delete' }))
-    expect(api.calls('DELETE')).toHaveLength(0) // first click only asks
-    await user.click(within(dialog()).getByRole('button', { name: 'Confirm delete' }))
 
+    expect(confirm).toHaveBeenCalledOnce()
+    expect(confirm.mock.calls[0][0]).toMatch(/Are you sure you want to delete First1 Last1\?/)
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(rowNames()).toEqual(['First2 Last2'])
     expect(api.db.map((p) => p.id)).toEqual([2])
   })
 
+  it('keeps the patient when the confirmation is cancelled', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const { user, api } = await renderApp([makePatient(1)])
+    await user.click(screen.getByRole('button', { name: 'First1 Last1' }))
+    await user.click(within(dialog()).getByRole('button', { name: 'Delete' }))
+
+    expect(api.calls('DELETE')).toHaveLength(0)
+    expect(dialog()).toBeInTheDocument() // still editing
+    expect(api.db).toHaveLength(1)
+  })
+
   it('moves back a page when the last patient on the final page is deleted', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
     const patients = Array.from({ length: 11 }, (_, i) => makePatient(i + 1))
     const { user } = await renderApp(patients)
     await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -321,7 +333,6 @@ describe('deleting a patient', () => {
 
     await user.click(screen.getByRole('button', { name: 'First1 Last1' }))
     await user.click(within(dialog()).getByRole('button', { name: 'Delete' }))
-    await user.click(within(dialog()).getByRole('button', { name: 'Confirm delete' }))
 
     await waitFor(() => expect(bodyRows()).toHaveLength(10))
     expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument()
