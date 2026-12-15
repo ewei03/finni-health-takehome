@@ -23,7 +23,8 @@ export default function StatusTabs({ patients, selected, onSelect, loading }) {
           onClick={() => onSelect(t.key)}
         >
           {t.key !== 'all' && <span className="status-dot" aria-hidden="true" />}
-          {t.label}
+          {t.label}{' '}
+          {/* The space keeps the accessible name "Active 3", not "Active3". */}
           <span className="tab-count">
             {loading ? <span className="skeleton skeleton-count" aria-hidden="true" /> : t.count}
           </span>

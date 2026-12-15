@@ -77,10 +77,15 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
 
   function field(name, label, input) {
     const error = fieldErrors[name]
+    // The error sits outside the <label> so it isn't read as part of the
+    // field's name; aria-describedby announces it once, as the description.
     return (
-      <label className={`field field-${name}`}>
-        <span className="field-label">{label}</span>
+      <div className={`field field-${name}`}>
+        <label className="field-label" htmlFor={`field-${name}`}>
+          {label}
+        </label>
         {input({
+          id: `field-${name}`,
           name,
           value: values[name],
           onChange: set(name),
@@ -92,7 +97,7 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
             {error}
           </span>
         )}
-      </label>
+      </div>
     )
   }
 
