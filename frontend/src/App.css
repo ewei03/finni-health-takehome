@@ -160,7 +160,7 @@ button:disabled {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 16px;
-  /* border-bottom: 1px solid var(--border); */
+  border-bottom: 1px solid var(--border);
 }
 
 .search {
@@ -348,5 +348,127 @@ select[aria-invalid='true'] {
   .app-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 640px) {
+  .app {
+    padding: 20px 16px 48px;
+  }
+
+  .app-header {
+    align-items: stretch;
+  }
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .summary {
+    gap: 8px;
+  }
+  .tile {
+    padding: 10px 12px;
+  }
+  .tile-count {
+    font-size: 22px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search {
+    width: 100%;
+  }
+
+  /* 16px stops iOS Safari zooming in when a field is focused. */
+  input,
+  select {
+    font-size: 16px;
+  }
+
+  /* Table rows become stacked cards: name + Edit, status, DOB, address. */
+  .patients thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .patients,
+  .patients tbody {
+    display: block;
+  }
+  .patients tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .patients tbody tr:last-child {
+    border-bottom: none;
+  }
+  .patients td {
+    grid-column: 1;
+    padding: 0;
+    border: none;
+  }
+  .patients .name {
+    white-space: normal;
+  }
+  .patients .actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+  .patients .status {
+    margin: 2px 0;
+  }
+  .patients .dob::before {
+    content: attr(data-label) ' ';
+    color: var(--text-muted);
+  }
+  .patients .address {
+    min-width: 0;
+  }
+
+  /* Dialog fills the width and scrolls; actions stay visible. */
+  .dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+  }
+  .form-grid {
+    padding: 16px;
+  }
+  .dialog-footer {
+    position: sticky;
+    bottom: 0;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--surface);
+  }
+  .dialog-footer .spacer {
+    display: none;
+  }
+  .dialog-footer button {
+    flex: 1;
+  }
+  .dialog-footer .danger {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+/* Comfortable tap targets on touch devices */
+
+@media (pointer: coarse) {
+  button,
+  input,
+  select {
+    min-height: 44px;
   }
 }

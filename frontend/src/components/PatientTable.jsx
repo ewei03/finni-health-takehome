@@ -20,11 +20,11 @@ export default function PatientTable({ patients, onEdit }) {
           {patients.map((p) => (
             <tr key={p.id}>
               <td className="name">{fullName(p)}</td>
-              <td>
+              <td className="dob" data-label="DOB">
                 {formatDate(p.dob)}
                 <span className="muted"> ({ageFrom(p.dob)} yrs)</span>
               </td>
-              <td>
+              <td className="status">
                 <span className={`badge badge-${p.status}`}>
                   {STATUS_LABELS[p.status]}
                 </span>
