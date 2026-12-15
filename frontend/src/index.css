@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap');
 
 :root {
   --bg: #fff8f1;
@@ -26,7 +26,7 @@
   --churned: #6f6259;
   --churned-bg: #f3eee9;
 
-  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Outfit', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   font: 15px/1.5 var(--font-sans);
   color: var(--text);

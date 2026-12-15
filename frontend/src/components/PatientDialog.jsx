@@ -112,7 +112,7 @@ export default function PatientDialog({ patient, onClose, onSaved, onDeleted }) 
 
         <div className="form-grid">
           {field('first_name', 'First name', (p) => <input {...p} required autoFocus />)}
-          {field('middle_name', 'Middle name', (p) => <input {...p} />)}
+          {field('middle_name', 'Middle name (optional)', (p) => <input {...p} />)}
           {field('last_name', 'Last name', (p) => <input {...p} required />)}
           {field('dob', 'Date of birth', (p) => (
             <input {...p} type="date" max={today} required />
