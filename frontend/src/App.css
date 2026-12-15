@@ -65,7 +65,7 @@ button:disabled {
 }
 
 .primary {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
 }
 .primary:hover:not(:disabled) {
@@ -139,16 +139,16 @@ button:disabled {
   background: var(--dot);
 }
 .status-tab-inquiry {
-  --dot: var(--inquiry);
+  --dot: var(--inquiry-dot);
 }
 .status-tab-onboarding {
-  --dot: var(--onboarding);
+  --dot: var(--onboarding-dot);
 }
 .status-tab-active {
-  --dot: var(--active);
+  --dot: var(--active-dot);
 }
 .status-tab-churned {
-  --dot: var(--churned);
+  --dot: var(--churned-dot);
 }
 
 .tab-count {
@@ -226,7 +226,6 @@ select[aria-invalid='true'] {
   letter-spacing: 0.04em;
   color: var(--text-muted);
   white-space: nowrap;
-  background: var(--surface-muted);
 }
 
 .patients tbody tr:last-child td {

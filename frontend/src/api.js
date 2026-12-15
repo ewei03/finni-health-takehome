@@ -1,4 +1,4 @@
-// Thin client for the Flask patients API (proxied to :5000 by Vite in dev).
+// Thin client for the Flask patients API (proxied to :5001 by Vite in dev).
 
 export const STATUSES = ['inquiry', 'onboarding', 'active', 'churned']
 

@@ -6,8 +6,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Forward API calls to the Flask dev server (backend/, `flask run`).
+    // Port 5001, not 5000: macOS AirPlay Receiver listens on 5000.
     proxy: {
-      '/api': 'http://localhost:5000',
+      '/api': 'http://localhost:5001',
     },
   },
 })
