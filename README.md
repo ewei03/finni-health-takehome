@@ -39,10 +39,6 @@ Vite proxies `/api` to the Flask server, so open http://localhost:5173.
 - **Status tabs** (All, Inquiry, Onboarding, Active, Churned) with live counts. They filter the list.
 - **Search** by name or any part of the address (street, city, state, ZIP).
 - **Add, edit and delete** in a modal form. Click any row to edit. Delete asks "are you sure?" in the browser's confirm box.
-- **Validation on both sides.** The browser gives quick feedback, and the API enforces the rules. API errors show next to the field they belong to.
-- **Loading, empty and error states.** A skeleton shows while data loads, and a retry button appears if the backend can't be reached.
-- **Responsive.** On phones, table rows become cards, the form stacks, and touch targets are at least 44px.
-- **Accessible.** Uses semantic HTML, a native `<dialog>`, and labelled fields with errors linked to their inputs. Everything works with the keyboard. The shimmer and hover animations respect reduced-motion settings.
 
 ## Tests
 
@@ -115,7 +111,7 @@ All assumptions and decisions were made by me.
 - Always newest first (sorted by id basically), no column sorting, because search and the status tabs are strong enough filters.
 - To edit a record, the rows are clickable; a pencil icon appears on hover (on mobile/touch devices it is always shown).
 - Long names and addresses are truncated with "…" and a tooltip, so rows don't inadvertently vary in height.
-- Skeleton loading as a small UI decision. Makes users more okay with waiting.
+- UI decisions: skeleton loading, WCAG AA compliant colour scheming, responsive design.
 
 ## Possible next steps
 
