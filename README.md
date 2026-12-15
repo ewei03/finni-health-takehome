@@ -115,6 +115,7 @@ All assumptions and decisions were made by me.
 - Always newest first (sorted by id basically), no column sorting, because search and the status tabs are strong enough filters.
 - To edit a record, the rows are clickable; a pencil icon appears on hover (on mobile/touch devices it is always shown).
 - Long names and addresses are truncated with "…" and a tooltip, so rows don't inadvertently vary in height.
+- Skeleton loading as a small UI decision. Makes users more okay with waiting.
 
 ## Possible next steps
 
