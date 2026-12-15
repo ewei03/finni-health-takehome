@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { listPatients } from './api.js'
 import { fullName } from './format.js'
+import Pagination from './components/Pagination.jsx'
 import PatientDialog from './components/PatientDialog.jsx'
 import PatientTable from './components/PatientTable.jsx'
 import StatusSummary from './components/StatusSummary.jsx'
 import './App.css'
 
-function byName(a, b) {
-  return (
-    a.last_name.localeCompare(b.last_name) ||
-    a.first_name.localeCompare(b.first_name)
-  )
+const PAGE_SIZE = 10
+
+// Ids auto-increment, so a higher id means the patient was added later.
+function newestFirst(a, b) {
+  return b.id - a.id
 }
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0)
   const [statusFilter, setStatusFilter] = useState('all')
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
   const [editing, setEditing] = useState(null) // null = closed, {} = new patient
 
   useEffect(() => {
@@ -49,8 +51,23 @@ export default function App() {
           fullName(p).toLowerCase().includes(q) ||
           p.address.toLowerCase().includes(q),
       )
-      .sort(byName)
+      .sort(newestFirst)
   }, [patients, statusFilter, query])
+
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
+  // clamp e.g. after deleting last patient from page
+  const currentPage = Math.min(page, pageCount)
+  const pageRows = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+
+  function changeFilter(status) {
+    setStatusFilter(status)
+    setPage(1)
+  }
+
+  function changeQuery(value) {
+    setQuery(value)
+    setPage(1)
+  }
 
   function retry() {
     setLoadError(null)
@@ -63,6 +80,8 @@ export default function App() {
       const exists = list.some((p) => p.id === saved.id)
       return exists ? list.map((p) => (p.id === saved.id ? saved : p)) : [...list, saved]
     })
+    // Jump to first page to show newest patient
+    if (!patients.some((p) => p.id === saved.id)) setPage(1)
     setEditing(null)
   }
 
@@ -86,13 +105,26 @@ export default function App() {
   } else if (patients.length === 0) {
     body = (
       <p className="empty">
-        No patients yet. Add one, or run <code>flask seed</code> in <code>backend/</code>.
+        No patients yet. Add one to get started.
       </p>
     )
   } else if (visible.length === 0) {
     body = <p className="empty">No patients match your filters.</p>
   } else {
-    body = <PatientTable patients={visible} onEdit={setEditing} />
+    body = (
+      <>
+        <PatientTable patients={pageRows} onEdit={setEditing} />
+        {pageCount > 1 && (
+          <Pagination
+            page={currentPage}
+            pageCount={pageCount}
+            pageSize={PAGE_SIZE}
+            total={visible.length}
+            onChange={setPage}
+          />
+        )}
+      </>
+    )
   }
 
   return (
@@ -110,7 +142,7 @@ export default function App() {
         <StatusSummary
           patients={patients}
           selected={statusFilter}
-          onSelect={setStatusFilter}
+          onSelect={changeFilter}
         />
 
         <section className="panel">
@@ -121,7 +153,7 @@ export default function App() {
               placeholder="Search by name or address..."
               aria-label="Search patients"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => changeQuery(e.target.value)}
             />
             {!loading && !loadError && patients.length > 0 && (
               <span className="muted">
