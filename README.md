@@ -114,7 +114,7 @@ All assumptions and decisions were made by me.
 
 ## Decisions
 
-- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. **Playwright** for e2e testing. Relational data for ACID compliance and handling complex relationships. REST API as well. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
+- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. **Playwright** for e2e testing. Relational data for ACID compliance, and can handle complex relationships if more features are to be added. REST API as well. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
 - Structured address instead of one text field - in healthcare, addresses feed claims and eligibility checks, which need street, city, state and ZIP as separate fields. Also easier to validate an address when it is structured.
 - Always newest first (sorted by id basically), no column sorting, because search and the status tabs are strong enough filters.
 - To edit a record, the rows are clickable; a pencil icon appears on hover (on mobile/touch devices it is always shown).
