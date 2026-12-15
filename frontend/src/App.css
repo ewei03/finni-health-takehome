@@ -1,7 +1,31 @@
+/* Top bar */
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  max-width: 1120px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
 .app {
+  display: block;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 28px 24px 64px;
 }
 
 .muted {
@@ -72,67 +96,75 @@ button:disabled {
   color: var(--text-muted);
 }
 
-/* Status summary tiles */
+/* Status filter tabs (top of the table panel) */
 
-.summary {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.tile {
+.status-tabs {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 14px 16px;
-  text-align: left;
-  font-weight: 400;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  border-top: 3px solid var(--tile-color, var(--text-muted));
+  gap: 4px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none; /* scrolls sideways on narrow screens */
 }
-.tile:hover {
-  border-color: var(--tile-color, var(--text-muted));
-}
-.tile[aria-pressed='true'] {
-  border-color: var(--tile-color, var(--text));
-  background: var(--tile-bg, var(--accent-soft));
-}
-
-.tile-all {
-  --tile-color: var(--accent);
-  --tile-bg: var(--accent-soft);
-}
-.tile-inquiry {
-  --tile-color: var(--inquiry);
-  --tile-bg: var(--inquiry-bg);
-}
-.tile-onboarding {
-  --tile-color: var(--onboarding);
-  --tile-bg: var(--onboarding-bg);
-}
-.tile-active {
-  --tile-color: var(--active);
-  --tile-bg: var(--active-bg);
-}
-.tile-churned {
-  --tile-color: var(--churned);
-  --tile-bg: var(--churned-bg);
-}
-
-.tile-count {
-  font-size: 26px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
-.tile-label {
+.status-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px; /* underline sits on the panel's divider */
+  padding: 12px 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-weight: 500;
   color: var(--text-muted);
-  font-size: 13px;
+  white-space: nowrap;
+}
+.status-tab:hover {
+  color: var(--text);
+}
+.status-tab[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.status-tab:focus-visible {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.status-tab-inquiry {
+  --dot: var(--inquiry);
+}
+.status-tab-onboarding {
+  --dot: var(--onboarding);
+}
+.status-tab-active {
+  --dot: var(--active);
+}
+.status-tab-churned {
+  --dot: var(--churned);
+}
+
+.tab-count {
+  min-width: 1.8em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg);
+}
+.status-tab[aria-pressed='true'] .tab-count {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
 }
 
 /* Table panel */
@@ -143,7 +175,6 @@ button:disabled {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-  padding: 6px;
 }
 
 .toolbar {
@@ -195,6 +226,7 @@ select[aria-invalid='true'] {
   letter-spacing: 0.04em;
   color: var(--text-muted);
   white-space: nowrap;
+  background: var(--surface-muted);
 }
 
 .patients tbody tr:last-child td {
@@ -464,12 +496,6 @@ select[aria-invalid='true'] {
 /* Small screens */
 
 @media (max-width: 760px) {
-  .summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .tile-all {
-    grid-column: 1 / -1;
-  }
   .field {
     grid-column: 1 / -1;
   }
@@ -489,6 +515,10 @@ select[aria-invalid='true'] {
   .app {
     padding: 20px 16px 48px;
   }
+  .topbar-inner {
+    height: 52px;
+    padding: 0 16px;
+  }
 
   .app-header {
     align-items: stretch;
@@ -497,14 +527,8 @@ select[aria-invalid='true'] {
     font-size: 24px;
   }
 
-  .summary {
-    gap: 8px;
-  }
-  .tile {
-    padding: 10px 12px;
-  }
-  .tile-count {
-    font-size: 22px;
+  .status-tabs {
+    padding: 0 4px;
   }
 
   .toolbar {

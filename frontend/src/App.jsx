@@ -4,7 +4,7 @@ import { formatAddress, fullName } from './format.js'
 import Pagination from './components/Pagination.jsx'
 import PatientDialog from './components/PatientDialog.jsx'
 import PatientTable, { PatientTableSkeleton } from './components/PatientTable.jsx'
-import StatusSummary from './components/StatusSummary.jsx'
+import StatusTabs from './components/StatusTabs.jsx'
 import './App.css'
 
 const PAGE_SIZE = 10
@@ -128,25 +128,31 @@ export default function App() {
   }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <div>
-          <h1>Patients</h1>
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <span className="brand">
+            <img src="/logo.ico" alt="" width="24" height="24" />
+            Provider Portal
+          </span>
         </div>
-        <button type="button" className="primary" onClick={() => setEditing({})}>
-          Add patient
-        </button>
       </header>
 
-      <main>
-        <StatusSummary
-          patients={patients}
-          selected={statusFilter}
-          onSelect={changeFilter}
-          loading={loading}
-        />
+      <main className="app">
+        <div className="app-header">
+          <h1>Patients</h1>
+          <button type="button" className="primary" onClick={() => setEditing({})}>
+            Add patient
+          </button>
+        </div>
 
         <section className="panel">
+          <StatusTabs
+            patients={patients}
+            selected={statusFilter}
+            onSelect={changeFilter}
+            loading={loading}
+          />
           <div className="toolbar">
             <input
               type="search"
@@ -175,6 +181,6 @@ export default function App() {
           onDeleted={handleDeleted}
         />
       )}
-    </div>
+    </>
   )
 }

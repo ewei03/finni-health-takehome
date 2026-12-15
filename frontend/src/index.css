@@ -3,6 +3,7 @@
 :root {
   --bg: #fff8f1;
   --surface: #ffffff;
+  --surface-muted: #fffaf5; /* table header strip */
   --text: #2b2118;
   --text-muted: #7a6a5d;
   --border: #f3e3d3;
