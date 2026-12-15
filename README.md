@@ -102,28 +102,28 @@ All assumptions and decisions were made by me.
 
 ## Assumptions
 
-- US patients only since we only serve US-based providers. Addresses use the USPS format: 50 states + DC, and 5-digit or ZIP+4 codes. Territories are out of scope (i.e. Puerto Rico & Guam).
+- US patients only since we only serve US-based providers. Addresses use the USPS format: 50 states + DC, and 5-digit or ZIP+4 codes. Territories are out of scope (e.g. Puerto Rico & Guam).
 - Middle name & second address line are optional.
-- Single user (no login.) A real version would need user auth but for the sake of simplicity, I did not implement it here.
+- Single user (no login). A real version would need user auth but for the sake of simplicity, I did not implement it here.
 - Date of birth can't be in the future.
 - Statuses are fixed and the set of statuses won't change, enforced by a `CHECK` constraint in the database and by the API.
 
 ## Decisions
 
-- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. Relational data for ACID compliance and handling complex relationships. Rest APIs as well. Went with a small stack to meet the requirements. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
+- Tech stack: **React** frontend + **Flask** backend + **SQLite + raw SQL** for data. Relational data for ACID compliance and handling complex relationships. REST API as well. Went with a small stack to meet the requirements. SQL injection is prevented because column names in the SQL always come from a fixed server-side list, and values are always parameterised.
 - Structured address instead of one text field - in healthcare, addresses feed claims and eligibility checks, which need street, city, state and ZIP as separate fields. Also easier to validate an address when it is structured.
 - Always newest first (sorted by id basically), no column sorting, because search and the status tabs are strong enough filters.
 - To edit a record, the rows are clickable; a pencil icon appears on hover (on mobile/touch devices it is always shown).
 - Long names and addresses are truncated with "…" and a tooltip, so rows don't inadvertently vary in height.
 
-## With more time
+## Possible next steps
 
 - More robust test suite with end-to-end tests. I didn't want to spend too long on the test suite for the sake of this assignment, but with more time I would.
 - User authentication and roles e.g. providers should only be able to see their own patients. I chose not to build a login system for simplicity but obviously in real life we'd want providers to be able to log in to the system.
 - some way to make Protected Health Information completely confidential.
 - Address verification and autocomplete, for example Google Places.
 - Server-side pagination, search and sorting once the patient list grows. Client-side would be far too slow.
-- Database migrations. The schema is currently created at startup with `CREATE TABLE IF NOT EXISTS`, so changing it means recreating the local database.
+- Database migration if the app grows (SQLite was only for the scope of this assignment). Migrate to something like Postgres (backups, recovery etc.)
 - Maybe a `created_at` timestamp which would allow reporting like "time from inquiry to active" if that is ever necessary.
 - Component library may be needed if the app grows.
 - Navigation sidebar + more detailed top bar if the web app were to include new features such as Appointments, Medical Records...

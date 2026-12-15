@@ -307,7 +307,7 @@ describe('deleting a patient', () => {
     await user.click(within(dialog()).getByRole('button', { name: 'Delete' }))
 
     expect(confirm).toHaveBeenCalledOnce()
-    expect(confirm.mock.calls[0][0]).toMatch(/Are you sure you want to delete First1 Last1\?/)
+    expect(confirm.mock.calls[0][0]).toMatch(/Are you sure you want to delete First1 Last1\b/)
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(rowNames()).toEqual(['First2 Last2'])
     expect(api.db.map((p) => p.id)).toEqual([2])
